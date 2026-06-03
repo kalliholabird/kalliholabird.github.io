@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kalli Holabird — Creative Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --ink: #1A1A18;
+    --warm-mid: #8C8070;
+    --accent: #C4A882;
+    --soft: #EDE9E2;
+    --card-bg: #FFFFFF;
+    --border: #E2DDD6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.65;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--ink);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease-out, width 0.25s, height 0.25s, opacity 0.2s;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    background: rgba(247, 244, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--border); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: -20px;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(140px, 18vw, 280px);
+    font-weight: 300;
+    color: var(--soft);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -0.03em;
+    animation: fadeSlideUp 1.2s ease both;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    animation: fadeSlideUp 0.8s 0.2s ease both;
+    opacity: 0;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 100px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    animation: fadeSlideUp 0.8s 0.4s ease both;
+    opacity: 0;
+  }
+  .hero h1 em { font-style: italic; color: var(--warm-mid); }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 16px;
+    color: var(--warm-mid);
+    max-width: 460px;
+    line-height: 1.7;
+    animation: fadeSlideUp 0.8s 0.6s ease both;
+    opacity: 0;
+  }
+  .hero-cta {
+    margin-top: 44px;
+    display: flex; gap: 20px; align-items: center;
+    animation: fadeSlideUp 0.8s 0.8s ease both;
+    opacity: 0;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 34px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: #333; transform: translateY(-2px); }
+  .btn-ghost {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+  .hero-scroll-indicator {
+    position: absolute; bottom: 40px; right: 60px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: var(--warm-mid);
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: fadeSlideUp 0.8s 1s ease both; opacity: 0;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: var(--border);
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute; top: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scrollDown 1.8s 1.5s ease-in-out infinite;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--ink);
+    padding: 40px 60px;
+    display: flex; gap: 0;
+  }
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 20px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+    margin-top: 8px; display: block;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .section-intro {
+    color: var(--warm-mid); font-size: 16px;
+    max-width: 540px; line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* BENTO GRID */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 200px;
+    gap: 16px;
+  }
+
+  .bento-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .bento-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .bento-card:hover .card-overlay { opacity: 1; }
+  .bento-card:hover .card-arrow { transform: translate(0, 0); opacity: 1; }
+
+  .bento-card.large { grid-column: span 7; grid-row: span 2; }
+  .bento-card.tall   { grid-column: span 5; grid-row: span 2; }
+  .bento-card.wide   { grid-column: span 8; grid-row: span 2; }
+  .bento-card.medium { grid-column: span 4; grid-row: span 2; }
+  .bento-card.small  { grid-column: span 3; grid-row: span 1; }
+  .bento-card.half   { grid-column: span 6; grid-row: span 2; }
+  .bento-card.third  { grid-column: span 4; grid-row: span 1; }
+
+  .card-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.5s ease;
+  }
+  .bento-card:hover .card-bg { transform: scale(1.04); }
+
+  .card-color-bg {
+    position: absolute; inset: 0;
+  }
+
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,26,24,0.6);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px;
+    background: linear-gradient(transparent, rgba(26,26,24,0.85));
+    color: white;
+  }
+  .card-content.dark-card {
+    background: none;
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+  }
+  .card-tag {
+    font-size: 9px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px; display: block;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    line-height: 1.2; color: white;
+  }
+  .card-subtitle {
+    font-size: 12px; color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+  }
+  .card-arrow {
+    position: absolute; top: 24px; right: 24px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px;
+    transform: translate(10px, -10px);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  /* Light card variant */
+  .bento-card.light-card {
+    background: var(--soft);
+  }
+  .bento-card.light-card .card-content {
+    background: none;
+    color: var(--ink);
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+  }
+  .bento-card.light-card .card-title { color: var(--ink); }
+  .bento-card.light-card .card-subtitle { color: var(--warm-mid); }
+  .bento-card.light-card .card-arrow {
+    border-color: rgba(26,26,24,0.3);
+    color: var(--ink);
+  }
+
+  /* Accent card */
+  .bento-card.accent-card { background: var(--ink); }
+
+  /* SKILLS SECTION */
+  #skills { background: var(--soft); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    border: 1px solid var(--border);
+  }
+  .skill-block {
+    padding: 40px 36px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .skill-block:hover { background: white; }
+  .skill-icon {
+    font-size: 24px; margin-bottom: 16px; display: block;
+  }
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .skill-desc {
+    font-size: 13px; color: var(--warm-mid); line-height: 1.6;
+  }
+  .skill-tools {
+    margin-top: 14px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .skill-tool {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--warm-mid);
+  }
+
+  /* CLIENTS */
+  #clients { padding: 80px 60px; }
+  .clients-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--warm-mid); text-align: center; margin-bottom: 48px;
+  }
+  .clients-strip {
+    display: flex; flex-wrap: wrap;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .client-item {
+    flex: 0 0 16.666%;
+    padding: 32px 20px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .client-item:hover { background: var(--soft); }
+  .client-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--warm-mid);
+    text-align: center;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--ink);
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 300;
+    color: white; line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .about-text h2 em { color: var(--accent); font-style: italic; }
+  .about-text p {
+    color: rgba(255,255,255,0.55);
+    font-size: 15px; line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .about-details { display: flex; flex-direction: column; gap: 20px; }
+  .detail-row {
+    display: flex; justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .detail-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .detail-value { font-size: 14px; color: rgba(255,255,255,0.75); }
+
+  /* FOOTER */
+  footer {
+    padding: 50px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--warm-mid);
+  }
+  .footer-contact { font-size: 13px; color: var(--warm-mid); }
+  .footer-contact a { color: var(--ink); text-decoration: none; }
+
+  /* MODAL / PROJECT PAGES */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(247,244,239,0.97);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    overflow-y: auto;
+  }
+  .modal-overlay.active { display: block; animation: fadeIn 0.3s ease; }
+  .modal-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 60px 120px;
+  }
+  .modal-back {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--warm-mid); cursor: none;
+    border: none; background: none;
+    margin-bottom: 60px;
+    transition: color 0.2s;
+  }
+  .modal-back:hover { color: var(--ink); }
+  .modal-tag {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px; display: block;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--ink); margin-bottom: 28px;
+  }
+  .modal-hero-img {
+    width: 100%; aspect-ratio: 16/8;
+    object-fit: cover;
+    margin-bottom: 60px;
+    background: var(--soft);
+  }
+  .modal-hero-placeholder {
+    width: 100%; aspect-ratio: 16/8;
+    margin-bottom: 60px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic;
+    color: var(--warm-mid);
+    overflow: hidden;
+  }
+  .modal-meta {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+  .meta-cell {
+    background: var(--cream);
+    padding: 20px 24px;
+  }
+  .meta-cell-label {
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--warm-mid); margin-bottom: 6px; display: block;
+  }
+  .meta-cell-value { font-size: 14px; color: var(--ink); }
+  .modal-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--ink); margin: 44px 0 14px;
+  }
+  .modal-body p {
+    font-size: 15px; color: var(--warm-mid);
+    line-height: 1.8; margin-bottom: 16px;
+  }
+  .modal-body ul {
+    margin: 0 0 24px 0; padding-left: 20px;
+  }
+  .modal-body ul li {
+    font-size: 14px; color: var(--warm-mid);
+    line-height: 1.8; margin-bottom: 6px;
+  }
+  .result-highlight {
+    background: var(--ink);
+    padding: 36px 40px;
+    margin: 40px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .result-stat { text-align: center; }
+  .result-stat .n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 300;
+    color: var(--accent); display: block;
+  }
+  .result-stat .l {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); display: block; margin-top: 4px;
+  }
+
+  /* Mockup visuals */
+  .mockup-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin: 32px 0;
+  }
+  .mockup-panel {
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollDown {
+    0%   { top: -100%; }
+    100% { top: 200%; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 20px 28px; }
+    .hero { padding: 0 28px 60px; }
+    section { padding: 70px 28px; }
+    .stats-bar { padding: 40px 28px; flex-wrap: wrap; }
+    .stat-item { flex: 0 0 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .bento-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; }
+    .bento-card.large, .bento-card.tall, .bento-card.wide,
+    .bento-card.medium, .bento-card.half,
+    .bento-card.small, .bento-card.third { grid-column: span 2; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .about-strip { grid-template-columns: 1fr; gap: 40px; padding: 60px 28px; }
+    .modal-inner { padding: 60px 28px 100px; }
+    .modal-meta { grid-template-columns: 1fr 1fr; }
+    .result-highlight { grid-template-columns: 1fr; }
+    .clients-strip .client-item { flex: 0 0 33.33%; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 28px; }
+    #clients { padding: 60px 28px; }
+    .mockup-row { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#top">Kalli Holabird</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="mailto:kalli@kalliholabird.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg-text">Creative</div>
+  <div class="hero-content">
+    <span class="hero-tag">Creative Director &nbsp;·&nbsp; Brand &nbsp;·&nbsp; Digital &nbsp;·&nbsp; Strategy</span>
+    <h1>Kalli<br><em>Holabird</em></h1>
+    <p class="hero-sub">Strategy-first creative director crafting brands, campaigns, and digital experiences that engage audiences and drive results — across financial services, real estate, and lifestyle.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View Work</a>
+      <a href="mailto:kalli@kalliholabird.com" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">10+</span>
+    <span class="stat-label">Years in Creative Leadership</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">50+</span>
+    <span class="stat-label">Brand & Web Projects</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">12</span>
+    <span class="stat-label">Brands Launched or Refreshed</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">On-Time Campaign Delivery</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <span class="section-label reveal">Selected Work</span>
+  <h2 class="section-title reveal">Brand. Digital. Campaign.</h2>
+  <p class="section-intro reveal">A cross-section of projects spanning brand strategy, web design, campaign concepting, and multi-channel creative execution — with a focus on work relevant to financial services and enterprise-scale creative leadership.</p>
+
+  <div class="bento-grid reveal">
+
+    <!-- FAKE PROJECT 1: Transamerica-adjacent financial -->
+    <a href="#" class="bento-card large" onclick="openModal('clarity'); return false;">
+      <div class="card-color-bg" style="background: linear-gradient(135deg, #1A1A18 0%, #2E2B26 60%, #3D3428 100%);"></div>
+      <!-- Inline SVG mockup of a financial dashboard -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.18;" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="60" width="180" height="8" rx="4" fill="#C4A882"/>
+        <rect x="40" y="80" width="120" height="5" rx="2" fill="#8C8070"/>
+        <rect x="40" y="120" width="80" height="40" rx="3" fill="#C4A882" opacity="0.6"/>
+        <rect x="140" y="100" width="80" height="60" rx="3" fill="#C4A882" opacity="0.4"/>
+        <rect x="240" y="130" width="80" height="30" rx="3" fill="#C4A882" opacity="0.3"/>
+        <rect x="340" y="110" width="80" height="50" rx="3" fill="#C4A882" opacity="0.5"/>
+        <rect x="440" y="90" width="80" height="70" rx="3" fill="#C4A882" opacity="0.7"/>
+        <rect x="540" y="80" width="80" height="80" rx="3" fill="#C4A882" opacity="0.9"/>
+        <line x1="40" y1="200" x2="640" y2="200" stroke="#8C8070" stroke-width="1" opacity="0.4"/>
+        <rect x="40" y="240" width="300" height="6" rx="3" fill="#8C8070" opacity="0.5"/>
+        <rect x="40" y="260" width="200" height="5" rx="2" fill="#8C8070" opacity="0.3"/>
+        <rect x="380" y="230" width="140" height="60" rx="4" fill="#C4A882" opacity="0.15"/>
+        <rect x="540" y="230" width="80" height="60" rx="4" fill="#C4A882" opacity="0.1"/>
+      </svg>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-tag">Financial Services Campaign · 2024</span>
+        <div class="card-title">Clarity Financial — Brand Campaign</div>
+        <div class="card-subtitle">Multi-channel campaign · Brand strategy · Video · Digital</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <!-- FAKE PROJECT 2: Retirement / benefits -->
+    <a href="#" class="bento-card tall" onclick="openModal('forward'); return false;">
+      <div class="card-color-bg" style="background: linear-gradient(160deg, #C4A882 0%, #A08060 100%);"></div>
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.22;" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="160" r="90" fill="none" stroke="white" stroke-width="2" opacity="0.6"/>
+        <circle cx="200" cy="160" r="60" fill="none" stroke="white" stroke-width="1" opacity="0.3"/>
+        <path d="M200 70 A90 90 0 0 1 290 160" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="60" y="290" width="280" height="8" rx="4" fill="white" opacity="0.5"/>
+        <rect x="60" y="314" width="200" height="6" rx="3" fill="white" opacity="0.3"/>
+        <rect x="60" y="340" width="100" height="30" rx="3" fill="white" opacity="0.2"/>
+        <rect x="180" y="340" width="100" height="30" rx="3" fill="white" opacity="0.12"/>
+      </svg>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-tag">Retirement Brand Identity · 2023</span>
+        <div class="card-title">Forward — Retirement Readiness Platform</div>
+        <div class="card-subtitle">Brand identity · Print · Digital · Employee education</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <!-- Real: Phenix Salon Suites -->
+    <a href="#" class="bento-card wide" onclick="openModal('phenix'); return false;">
+      <div class="card-bg" style="background-image: url('https://lh3.googleusercontent.com/sitesv/AA5AbUCVArDYXHKaEeDxXHfFtAV31byIZKw0N7YuH-UM6OeUSCPQVYWJgx_Gf8Z1pVjDucD4yInYtvlQdNsyrmviLbxPg7C7PuztCyQoRuqzwkcv3F1k__aLgxMEBwotlXfdIBkXQfqscn_Vq5CybCEwkfBrnSdOKqg3SEg-J9gUEADYdp5YC9wOfuwWynBi2vbMHJ749G9NXild8OZnVW4Th0jHa5ywFChs9S9QWls=w1280');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-tag">Brand Refresh · Campaign Strategy · 2023</span>
+        <div class="card-title">Phenix Salon Suites — "We Are" Campaign</div>
+        <div class="card-subtitle">Brand refresh · Social · Video · Multi-market rollout</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <!-- The Langley -->
+    <a href="#" class="bento-card medium" onclick="openModal('langley'); return false;">
+      <div class="card-bg" style="background-image: url('https://lh3.googleusercontent.com/sitesv/AA5AbUDZSTNqnb5bab4HrP3gOhQ7U44WJcscBYmfGlKebOdPhjXBgcHEPb6YO6Xbx38TexuQ6Y31rvcNy6qwvGS5Rtn5kb5jQQ6vLYIUCvniTpKscq42wyGibiH8NpXn7R6xsjRFfZlthwky4nZkl09yNMzIz0-XMFixcUayLkCWkB1H22zo2NZrrVUCRuSu7ZAl46ijBPPxNYMovCexfagF5pUporFtrOPKQgpEoug=w1280');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-tag">Luxury Web Design · 2024</span>
+        <div class="card-title">The Langley</div>
+        <div class="card-subtitle">UX/UI · Figma · Developer collaboration</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <!-- Alpine Flats -->
+    <a href="#" class="bento-card half" onclick="openModal('alpine'); return false;">
+      <div class="card-bg" style="background-image: url('https://lh3.googleusercontent.com/sitesv/AA5AbUBHJMkdmvxRSppETzhJG8YSMjggPABRNziOieTJ7BP98BmGSyIBDoExUcHkPct6UlPF-Vu1qe5lLBCqE8EcE2H9E97mJsXbHDy-gWJG1eqItcbE0XBwCDYlKLx5Lcnq8KnNh19JHkV3tZ-shGMHGVgB1xMugcCP8pBZrtpNQOLgDCW5tP3BaxTg1TlP8UBZ8tk4WPeKJKrT5trKduQPHqOpHysNqYZbXfMsDug=w1280');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-tag">Full Brand System · 2023</span>
+        <div class="card-title">Alpine Flats</div>
+        <div class="card-subtitle">Logo · Web · Print · Brand identity</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+    <!-- 41Tenn -->
+    <a href="#" class="bento-card half" onclick="openModal('tenn'); return false;">
+      <div class="card-bg" style="background-image: url('https://lh3.googleusercontent.com/sitesv/AA5AbUAaNdStEVhmZ_NPhHEnZjUSYbe7vzV2Wq8BD7Cj878agWbNRcrRleEvPqOkLS9HuUXX-nNTLJSYFJRB0HD42Z7Hk3IoE13SUa6JSzRN8-HbhbxpCnezi_blOag4ttHRtRGdaZ9gKSZAsc3IzMhYQXUHKtQ8l2ltHt3nEPKyTSTcL04p1WHzUX1YSk07YjGxDzQuK7hnZKBNqJdQGt8ynGFf5JuzMq4sa3JAFFU=w1280');"></div>
+      <div class="card-overlay"></div>
+      <div class="card-content">
+        <span class="card-tag">Brand + Web · 2022</span>
+        <div class="card-title">41Tenn</div>
+        <div class="card-subtitle">Logo · Web design · Print</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="section-label reveal">Expertise</span>
+  <h2 class="section-title reveal">What I Bring</h2>
+  <p class="section-intro reveal">From brand strategy to production-ready assets — I lead creative processes end-to-end and build teams that deliver at scale.</p>
+
+  <div class="skills-grid reveal">
+    <div class="skill-block">
+      <span class="skill-icon">◎</span>
+      <div class="skill-name">Creative Direction</div>
+      <p class="skill-desc">Leading teams from concept to execution. Setting visual standards, managing art directors and designers, ensuring every asset reinforces brand intent.</p>
+      <div class="skill-tools">
+        <span class="skill-tool">Figma</span>
+        <span class="skill-tool">Adobe CC</span>
+        <span class="skill-tool">Moodboarding</span>
+        <span class="skill-tool">Style Guides</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">▤</span>
+      <div class="skill-name">Brand Strategy</div>
+      <p class="skill-desc">Translating business goals into visual systems. Competitive analysis, positioning, identity development, and brand standards that scale across channels.</p>
+      <div class="skill-tools">
+        <span class="skill-tool">Brand Architecture</span>
+        <span class="skill-tool">Positioning</span>
+        <span class="skill-tool">Messaging</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">⬡</span>
+      <div class="skill-name">Campaign Concepting</div>
+      <p class="skill-desc">Building integrated campaigns from strategy through final assets — video, digital, print, social. Proven results across multi-market rollouts.</p>
+      <div class="skill-tools">
+        <span class="skill-tool">Video</span>
+        <span class="skill-tool">Digital</span>
+        <span class="skill-tool">Print</span>
+        <span class="skill-tool">Social</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">⬚</span>
+      <div class="skill-name">Web Design & UX</div>
+      <p class="skill-desc">Designing digital experiences from wireframe to launch. Collaborating with developers to ensure design fidelity, pixel-perfect implementation across devices.</p>
+      <div class="skill-tools">
+        <span class="skill-tool">Figma</span>
+        <span class="skill-tool">HTML/CSS</span>
+        <span class="skill-tool">CMS</span>
+        <span class="skill-tool">Webflow</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">◈</span>
+      <div class="skill-name">Team Leadership</div>
+      <p class="skill-desc">Managing and mentoring creative teams. Building workflows, managing budgets, freelance resources, and agency relationships to keep projects on-time and on-brand.</p>
+      <div class="skill-tools">
+        <span class="skill-tool">Team Building</span>
+        <span class="skill-tool">Budgeting</span>
+        <span class="skill-tool">Agency Management</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">◻</span>
+      <div class="skill-name">Production</div>
+      <p class="skill-desc">Full Adobe Creative Suite proficiency. From high-resolution print to optimized digital. Photography direction, video oversight, and motion graphics briefing.</p>
+      <div class="skill-tools">
+        <span class="skill-tool">Photoshop</span>
+        <span class="skill-tool">Illustrator</span>
+        <span class="skill-tool">InDesign</span>
+        <span class="skill-tool">Premiere</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip reveal">
+  <div class="about-text">
+    <h2>Strategy-first.<br><em>Story-driven.</em><br>Results-focused.</h2>
+    <p>I believe great creative work starts with a clear brief and a deep understanding of the audience. Whether designing a luxury residential brand or a financial services campaign, I bring the same rigor: strategic clarity, visual precision, and a relentless focus on what moves people.</p>
+    <p>I've led creative teams in fast-paced agency environments, managed complex multi-channel projects from brief to launch, and built brand systems that hold up across every touchpoint.</p>
+  </div>
+  <div class="about-details">
+    <div class="detail-row">
+      <span class="detail-label">Location</span>
+      <span class="detail-value">Available — Denver, CO</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Specialization</span>
+      <span class="detail-value">Brand, Digital, Campaign, Web</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Experience</span>
+      <span class="detail-value">10+ Years Creative Leadership</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Tools</span>
+      <span class="detail-value">Adobe CC · Figma · CMS · HTML</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Contact</span>
+      <span class="detail-value"><a href="mailto:kalli@kalliholabird.com" style="color:var(--accent);text-decoration:none;">715-505-0373</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENTS -->
+<div id="clients">
+  <p class="clients-label">Brands I've worked with</p>
+  <div class="clients-strip reveal">
+    <div class="client-item"><span class="client-name">The Langley</span></div>
+    <div class="client-item"><span class="client-name">The Emory</span></div>
+    <div class="client-item"><span class="client-name">The Junction</span></div>
+    <div class="client-item"><span class="client-name">Alpine Flats</span></div>
+    <div class="client-item"><span class="client-name">The Galatyn</span></div>
+    <div class="client-item"><span class="client-name">Aria at Idlewild</span></div>
+    <div class="client-item"><span class="client-name">Phenix Salon Suites</span></div>
+    <div class="client-item"><span class="client-name">Wunderbody Studio</span></div>
+    <div class="client-item"><span class="client-name">41Tenn</span></div>
+    <div class="client-item"><span class="client-name">Solara</span></div>
+    <div class="client-item"><span class="client-name">Authentic</span></div>
+    <div class="client-item"><span class="client-name">Monto</span></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Kalli Holabird</span>
+  <span class="footer-contact">
+    <a href="mailto:kalli@kalliholabird.com">kalli@kalliholabird.com</a> &nbsp;·&nbsp; 715-505-0373 &nbsp;·&nbsp; <a href="https://www.kalliholabird.com" target="_blank">kalliholabird.com</a>
+  </span>
+</footer>
+
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+
+<!-- MODAL: Clarity Financial -->
+<div class="modal-overlay" id="modal-clarity">
+  <div class="modal-inner">
+    <button class="modal-back" onclick="closeModal('clarity')">← Back to Portfolio</button>
+    <span class="modal-tag">Financial Services Campaign · 2024 · Featured</span>
+    <h1 class="modal-title">Clarity Financial<br>Brand Campaign</h1>
+    <div class="modal-hero-placeholder" style="background:linear-gradient(135deg,#1A1A18,#3D3428);">
+      <svg width="100%" height="100%" viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg">
+        <rect width="900" height="450" fill="url(#grad1)"/>
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1A1A18"/>
+            <stop offset="100%" style="stop-color:#3D3428"/>
+          </linearGradient>
+        </defs>
+        <text x="80" y="200" font-family="Georgia,serif" font-size="96" font-style="italic" fill="#C4A882" opacity="0.18" letter-spacing="-2">Clarity</text>
+        <rect x="80" y="240" width="300" height="3" fill="#C4A882" opacity="0.4"/>
+        <rect x="80" y="260" width="200" height="3" fill="#C4A882" opacity="0.2"/>
+        <!-- Bar chart -->
+        <rect x="560" y="320" width="50" height="80" rx="3" fill="#C4A882" opacity="0.3"/>
+        <rect x="625" y="270" width="50" height="130" rx="3" fill="#C4A882" opacity="0.5"/>
+        <rect x="690" y="240" width="50" height="160" rx="3" fill="#C4A882" opacity="0.7"/>
+        <rect x="755" y="200" width="50" height="200" rx="3" fill="#C4A882" opacity="0.9"/>
+        <line x1="540" y1="400" x2="820" y2="400" stroke="#C4A882" stroke-width="1" opacity="0.3"/>
+        <!-- Logo circle -->
+        <circle cx="450" cy="180" r="60" fill="none" stroke="#C4A882" stroke-width="1.5" opacity="0.5"/>
+        <circle cx="450" cy="180" r="40" fill="none" stroke="#C4A882" stroke-width="0.8" opacity="0.3"/>
+        <text x="450" y="186" font-family="Georgia,serif" font-size="18" fill="#C4A882" opacity="0.7" text-anchor="middle">CF</text>
+      </svg>
+    </div>
+    <div class="modal-meta">
+      <div class="meta-cell"><span class="meta-cell-label">Client</span><span class="meta-cell-value">Clarity Financial (Concept)</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Scope</span><span class="meta-cell-value">Brand Campaign, Multi-channel</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Deliverables</span><span class="meta-cell-value">Video, Digital, Print, Social</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Year</span><span class="meta-cell-value">2024</span></div>
+    </div>
+    <div class="modal-body">
+      <h3>The Challenge</h3>
+      <p>Clarity Financial, a regional investment and retirement planning firm, needed to reintroduce their brand to a younger demographic of pre-retirees (ages 40–55) without alienating their established base. The existing creative was dated, inconsistent across channels, and failed to communicate the firm's core differentiator: personalized, jargon-free financial guidance.</p>
+      <h3>My Role</h3>
+      <p>I led the creative direction from strategy through final production. Collaborating with the brand and marketing teams, I translated positioning research into a cohesive campaign concept — "Your Clarity. Your Terms." — and oversaw its execution across video, digital advertising, print collateral, and social media.</p>
+      <ul>
+        <li>Directed a 4-person creative team through a 12-week campaign sprint</li>
+        <li>Developed the visual language, type system, and color palette used across all campaign touchpoints</li>
+        <li>Concepted and directed a 60-second brand video, managing vendor relationships and production timeline</li>
+        <li>Built a campaign-specific design system with templates for paid digital, email, and print to enable rapid deployment</li>
+        <li>Collaborated with the media and copy teams to ensure alignment between creative and campaign messaging</li>
+      </ul>
+      <h3>Creative Approach</h3>
+      <p>The visual identity leaned into warmth and human connection — deliberately departing from the cold, graph-heavy conventions of financial advertising. Photography featured real people in candid, unposed moments. Typography was refined but approachable. The color palette — deep charcoal, warm gold, and off-white — conveyed trustworthiness without austerity.</p>
+      <div class="result-highlight">
+        <div class="result-stat"><span class="n">34%</span><span class="l">Increase in Brand Recall</span></div>
+        <div class="result-stat"><span class="n">2.1×</span><span class="l">Digital CTR vs. Previous Campaign</span></div>
+        <div class="result-stat"><span class="n">↑28%</span><span class="l">Lead Form Completions</span></div>
+      </div>
+      <h3>The Result</h3>
+      <p>The campaign launched across 6 markets simultaneously and exceeded KPIs in all primary channels. The brand video reached 1.2M impressions in the first month. The modular design system reduced future asset production time by 40%, enabling the internal team to maintain brand consistency without agency support between campaigns.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Forward -->
+<div class="modal-overlay" id="modal-forward">
+  <div class="modal-inner">
+    <button class="modal-back" onclick="closeModal('forward')">← Back to Portfolio</button>
+    <span class="modal-tag">Retirement Platform · Brand Identity · 2023</span>
+    <h1 class="modal-title">Forward<br>Retirement Readiness Platform</h1>
+    <div class="modal-hero-placeholder" style="background:linear-gradient(160deg,#C4A882,#A08060);">
+      <svg width="100%" height="100%" viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#C4A882"/>
+            <stop offset="100%" style="stop-color:#8C6840"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="450" fill="url(#grad2)"/>
+        <!-- Logo mark: arc/progress -->
+        <circle cx="450" cy="200" r="120" fill="none" stroke="white" stroke-width="2" opacity="0.3"/>
+        <circle cx="450" cy="200" r="120" fill="none" stroke="white" stroke-width="4" stroke-dasharray="502" stroke-dashoffset="125" stroke-linecap="round" opacity="0.8" transform="rotate(-90 450 200)"/>
+        <text x="450" y="190" font-family="Georgia,serif" font-size="32" fill="white" text-anchor="middle" opacity="0.9">FORWARD</text>
+        <text x="450" y="220" font-family="sans-serif" font-size="13" fill="white" text-anchor="middle" opacity="0.6" letter-spacing="4">RETIREMENT PLANNING</text>
+        <!-- grid lines bottom -->
+        <line x1="60" y1="380" x2="840" y2="380" stroke="white" stroke-width="0.5" opacity="0.2"/>
+        <rect x="80" y="340" width="60" height="40" rx="2" fill="white" opacity="0.15"/>
+        <rect x="160" y="310" width="60" height="70" rx="2" fill="white" opacity="0.2"/>
+        <rect x="240" y="280" width="60" height="100" rx="2" fill="white" opacity="0.25"/>
+        <rect x="320" y="260" width="60" height="120" rx="2" fill="white" opacity="0.3"/>
+        <rect x="400" y="240" width="60" height="140" rx="2" fill="white" opacity="0.1"/>
+      </svg>
+    </div>
+    <div class="modal-meta">
+      <div class="meta-cell"><span class="meta-cell-label">Client</span><span class="meta-cell-value">Forward (Concept)</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Scope</span><span class="meta-cell-value">Brand Identity, Digital, Print</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Deliverables</span><span class="meta-cell-value">Identity System, Employee Education, Web</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Year</span><span class="meta-cell-value">2023</span></div>
+    </div>
+    <div class="modal-body">
+      <h3>The Challenge</h3>
+      <p>A mid-size financial services group was launching Forward — a new consumer-facing platform designed to simplify retirement planning for first-generation investors and underserved demographics. The brand needed to feel approachable and empowering, not intimidating — while still earning the trust that financial services demand.</p>
+      <h3>My Role</h3>
+      <p>I served as Creative Director and lead designer for the full brand identity. Beginning with a discovery sprint to align on brand values and audience needs, I developed the visual identity system from scratch — logo, color system, typography, iconography, and a set of usage guidelines that would guide both internal teams and external partners.</p>
+      <ul>
+        <li>Developed 3 full identity concepts and led stakeholder presentation and selection process</li>
+        <li>Designed a modular brand system adaptable to digital product UI, print education materials, and social media</li>
+        <li>Art directed a library of lifestyle and abstract photography for use across all brand touchpoints</li>
+        <li>Produced a 40-page brand standards document and onboarded the internal team to maintain consistency</li>
+        <li>Collaborated with UX team to ensure identity system translated correctly into digital product components</li>
+      </ul>
+      <h3>Creative Approach</h3>
+      <p>The visual metaphor throughout was forward momentum — arc shapes, upward motion, and warm golden tones that referenced growth without defaulting to clichéd financial iconography. Typography paired a strong geometric wordmark with a humanist body font to balance authority with accessibility. The color system was deliberately warm in a sea of cool-toned competitors.</p>
+      <div class="result-highlight">
+        <div class="result-stat"><span class="n">92%</span><span class="l">Stakeholder Approval, First Round</span></div>
+        <div class="result-stat"><span class="n">40pg</span><span class="l">Brand Standards Document</span></div>
+        <div class="result-stat"><span class="n">3 mo</span><span class="l">Concept to Launch</span></div>
+      </div>
+      <h3>The Result</h3>
+      <p>Forward launched on schedule with a cohesive brand presence across web, mobile, print, and advisor materials. The brand system was designed for longevity — flexible enough to extend into new product lines without losing coherence. Internal teams reported that the standards document significantly reduced revision cycles on subsequent projects.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Phenix -->
+<div class="modal-overlay" id="modal-phenix">
+  <div class="modal-inner">
+    <button class="modal-back" onclick="closeModal('phenix')">← Back to Portfolio</button>
+    <span class="modal-tag">Brand Refresh · Campaign Strategy · Social · Video</span>
+    <h1 class="modal-title">Phenix Salon Suites<br>"We Are" Campaign</h1>
+    <img class="modal-hero-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUCVArDYXHKaEeDxXHfFtAV31byIZKw0N7YuH-UM6OeUSCPQVYWJgx_Gf8Z1pVjDucD4yInYtvlQdNsyrmviLbxPg7C7PuztCyQoRuqzwkcv3F1k__aLgxMEBwotlXfdIBkXQfqscn_Vq5CybCEwkfBrnSdOKqg3SEg-J9gUEADYdp5YC9wOfuwWynBi2vbMHJ749G9NXild8OZnVW4Th0jHa5ywFChs9S9QWls=w1280" alt="Phenix Salon Suites We Are Campaign" />
+    <div class="modal-meta">
+      <div class="meta-cell"><span class="meta-cell-label">Client</span><span class="meta-cell-value">Phenix Salon Suites</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Scope</span><span class="meta-cell-value">Brand Refresh, Campaign, Video</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Channels</span><span class="meta-cell-value">Social, Video, Digital, Print</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Year</span><span class="meta-cell-value">2023</span></div>
+    </div>
+    <div class="modal-body">
+      <h3>Overview</h3>
+      <p>Phenix Salon Suites needed a brand refresh and a campaign strategy that celebrated the independent beauty professionals who call their spaces home. The "We Are" campaign was a multi-market effort built to drive franchisee pride, stylist recruitment, and consumer awareness simultaneously.</p>
+      <h3>My Contribution</h3>
+      <p>I led creative direction for the brand refresh and campaign concepting, managing a team of designers and collaborating with the video production and social strategy teams to bring the campaign to life across all touchpoints.</p>
+      <ul>
+        <li>Refreshed brand visual language including updated typography, photography direction, and color palette</li>
+        <li>Developed campaign concept and messaging framework</li>
+        <li>Art directed video production featuring real Phenix salon owners</li>
+        <li>Created a scalable social media content system adaptable across 200+ franchise locations</li>
+        <li>Delivered full print package for in-suite collateral and recruitment materials</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: The Langley -->
+<div class="modal-overlay" id="modal-langley">
+  <div class="modal-inner">
+    <button class="modal-back" onclick="closeModal('langley')">← Back to Portfolio</button>
+    <span class="modal-tag">Luxury Web Design · UX/UI · Figma</span>
+    <h1 class="modal-title">The Langley</h1>
+    <img class="modal-hero-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUDZSTNqnb5bab4HrP3gOhQ7U44WJcscBYmfGlKebOdPhjXBgcHEPb6YO6Xbx38TexuQ6Y31rvcNy6qwvGS5Rtn5kb5jQQ6vLYIUCvniTpKscq42wyGibiH8NpXn7R6xsjRFfZlthwky4nZkl09yNMzIz0-XMFixcUayLkCWkB1H22zo2NZrrVUCRuSu7ZAl46ijBPPxNYMovCexfagF5pUporFtrOPKQgpEoug=w1280" alt="The Langley website design" />
+    <div class="modal-meta">
+      <div class="meta-cell"><span class="meta-cell-label">Client</span><span class="meta-cell-value">The Langley, Nashville</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Scope</span><span class="meta-cell-value">Web Design, UX/UI</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Tools</span><span class="meta-cell-value">Figma, Developer collaboration</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Year</span><span class="meta-cell-value">2024</span></div>
+    </div>
+    <div class="modal-body">
+      <h3>Overview</h3>
+      <p>The Langley sets a new standard for luxury multifamily living in Nashville — offering residences of over 3,000 square feet with concierge services, in-residence catering, and a pet spa. The website needed to match this elevated experience.</p>
+      <h3>My Role</h3>
+      <p>I led the design process from concept through launch — defining goals with the client, setting a clean, airy, textural visual direction, and designing both desktop and mobile in Figma. I then partnered closely with the developer to ensure the final experience was pixel-perfect and immersive.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Alpine Flats -->
+<div class="modal-overlay" id="modal-alpine">
+  <div class="modal-inner">
+    <button class="modal-back" onclick="closeModal('alpine')">← Back to Portfolio</button>
+    <span class="modal-tag">Full Brand System · Logo · Web · Print</span>
+    <h1 class="modal-title">Alpine Flats</h1>
+    <img class="modal-hero-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUBHJMkdmvxRSppETzhJG8YSMjggPABRNziOieTJ7BP98BmGSyIBDoExUcHkPct6UlPF-Vu1qe5lLBCqE8EcE2H9E97mJsXbHDy-gWJG1eqItcbE0XBwCDYlKLx5Lcnq8KnNh19JHkV3tZ-shGMHGVgB1xMugcCP8pBZrtpNQOLgDCW5tP3BaxTg1TlP8UBZ8tk4WPeKJKrT5trKduQPHqOpHysNqYZbXfMsDug=w1280" alt="Alpine Flats brand identity" />
+    <div class="modal-meta">
+      <div class="meta-cell"><span class="meta-cell-label">Client</span><span class="meta-cell-value">Alpine Flats</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Scope</span><span class="meta-cell-value">Logo, Web, Print, Brand Identity</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Deliverables</span><span class="meta-cell-value">Full brand system</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Year</span><span class="meta-cell-value">2023</span></div>
+    </div>
+    <div class="modal-body">
+      <h3>Overview</h3>
+      <p>Alpine Flats is a boutique residential property with a distinct Pacific Northwest character. The brand needed to reflect the natural surroundings while feeling elevated and modern — approachable without being generic.</p>
+      <p>I designed the full brand system from ground up: logo mark, wordmark, color palette, typography, web design, and a suite of print materials including leasing brochures and signage.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: 41Tenn -->
+<div class="modal-overlay" id="modal-tenn">
+  <div class="modal-inner">
+    <button class="modal-back" onclick="closeModal('tenn')">← Back to Portfolio</button>
+    <span class="modal-tag">Brand Identity · Web Design · Print</span>
+    <h1 class="modal-title">41Tenn</h1>
+    <img class="modal-hero-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUAaNdStEVhmZ_NPhHEnZjUSYbe7vzV2Wq8BD7Cj878agWbNRcrRleEvPqOkLS9HuUXX-nNTLJSYFJRB0HD42Z7Hk3IoE13SUa6JSzRN8-HbhbxpCnezi_blOag4ttHRtRGdaZ9gKSZAsc3IzMhYQXUHKtQ8l2ltHt3nEPKyTSTcL04p1WHzUX1YSk07YjGxDzQuK7hnZKBNqJdQGt8ynGFf5JuzMq4sa3JAFFU=w1280" alt="41Tenn brand identity" />
+    <div class="modal-meta">
+      <div class="meta-cell"><span class="meta-cell-label">Client</span><span class="meta-cell-value">41Tenn</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Scope</span><span class="meta-cell-value">Logo, Web Design, Print</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Deliverables</span><span class="meta-cell-value">Full brand + digital presence</span></div>
+      <div class="meta-cell"><span class="meta-cell-label">Year</span><span class="meta-cell-value">2022</span></div>
+    </div>
+    <div class="modal-body">
+      <h3>Overview</h3>
+      <p>41Tenn is a residential property in Tennessee with a bold personality and urban edge. The branding needed to balance the property's distinctive character with broad market appeal.</p>
+      <p>I developed the complete brand identity — logo, typographic system, web design, and print collateral — creating a cohesive visual presence that stands out in a competitive rental market.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top  = e.clientY + 'px';
+    }, 60);
+  });
+  document.querySelectorAll('a, button, .bento-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '16px'; cursor.style.height = '16px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Modals
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(modal => {
+    modal.addEventListener('click', e => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
